@@ -62,8 +62,13 @@ Cusco-Runner/
 └── assets/          # Hojas de sprites de los personajes
 ```
 
-## Créditos y uso
+## Licencias y créditos
 
 © 2026 **Tecxpla Labs**.
 
-El juego puede utilizarse, modificarse y compartirse libremente siempre que se mantenga un crédito visible a **Tecxpla Labs** y un enlace al [repositorio original](https://github.com/letsgollama/Cusco-Runner).
+- El código HTML, CSS y JavaScript se distribuye bajo la [licencia MIT](LICENSE).
+- Los sprites y demás recursos visuales de `assets/` se distribuyen bajo [Creative Commons Atribución 4.0 Internacional](LICENSE-ASSETS.md).
+
+Puedes utilizar, modificar y compartir el proyecto, incluso comercialmente. Al reutilizar el contenido visual debes acreditar a **Tecxpla Labs**, enlazar CC BY 4.0 e indicar si realizaste cambios.
+
+Repositorio original: [github.com/letsgollama/Cusco-Runner](https://github.com/letsgollama/Cusco-Runner).
