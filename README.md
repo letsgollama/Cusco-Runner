@@ -4,6 +4,8 @@ Videojuego web de carrera infinita y combate con estética pixel art, inspirado 
 
 No utiliza frameworks ni requiere compilación: está desarrollado con HTML, CSS, JavaScript y Canvas 2D.
 
+**Jugar en línea:** [labs.tecxpla.com/cusco-runner](https://labs.tecxpla.com/cusco-runner/)
+
 ## Características
 
 - Escenario horizontal con velocidad y dificultad progresivas.
@@ -52,6 +54,10 @@ Cada Guardián derrotado mejora el **Fuego Andino** hasta el nivel 4. Los proyec
 
 La puntuación combina distancia, objetos recogidos, enemigos derrotados y obstáculos superados. El récord se guarda localmente en el navegador.
 
+## Distribución
+
+La carpeta `dist/` contiene la versión estática lista para producción. Para desplegar el juego, publica su contenido conservando la estructura de archivos. La URL oficial es [labs.tecxpla.com/cusco-runner](https://labs.tecxpla.com/cusco-runner/).
+
 ## Estructura
 
 ```text
@@ -59,7 +65,8 @@ Cusco-Runner/
 ├── index.html       # Pantallas e interfaz
 ├── styles.css       # Diseño responsive y pixel art
 ├── game.js          # Motor, físicas, combate y progresión
-└── assets/          # Hojas de sprites de los personajes
+├── assets/          # Hojas de sprites de los personajes
+└── dist/            # Distribución estática para producción
 ```
 
 ## Licencias y créditos

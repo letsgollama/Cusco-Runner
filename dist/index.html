@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#291b35" />
+  <meta name="description" content="Cusco Runner: una aventura pixel art por los Andes con mascotas, tesoros y duelos andinos." />
+  <meta property="og:title" content="Cusco Runner" />
+  <meta property="og:description" content="Corre por Cusco, recoge el Fuego Andino y derrota a la Llama Guardián." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://labs.tecxpla.com/cusco-runner/" />
+  <link rel="canonical" href="https://labs.tecxpla.com/cusco-runner/" />
+  <title>Cusco Runner — Aventura Andina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="brand-bar">
+      <a class="brand" href="#" aria-label="Volver al inicio">
+        <span class="brand-sun">☀</span>
+        <span><b>CUSCO</b><em>RUNNER</em></span>
+      </a>
+      <button class="icon-button" id="soundButton" aria-label="Activar o silenciar sonido">♫</button>
+    </header>
+
+    <section class="screen active" id="startScreen">
+      <div class="hero-card">
+        <div class="sun-disc"></div>
+        <div class="mountains mountains-back"></div>
+        <div class="mountains mountains-front"></div>
+        <div class="pixel-llama" aria-hidden="true">
+          <i class="ear one"></i><i class="ear two"></i><i class="head"></i><i class="neck"></i>
+          <i class="body"></i><i class="leg l1"></i><i class="leg l2"></i><i class="leg l3"></i><i class="leg l4"></i>
+          <i class="blanket"></i><i class="eye"></i>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow">UNA AVENTURA POR LOS ANDES</p>
+          <h1>CUSCO<br><span>RUNNER</span></h1>
+          <p>Recorre los caminos del Cusco, junta tesoros y llega tan lejos como puedas.</p>
+        </div>
+      </div>
+
+      <div class="setup-panel">
+        <div class="setup-step">
+          <span class="step-number">1</span>
+          <div><small>ELIGE TU</small><h2>MASCOTA</h2></div>
+        </div>
+        <div class="pet-grid">
+          <button class="choice-card selected" data-pet="llama">
+            <span class="pet-avatar llama-avatar"></span><b>KILLA</b><small>LLAMA VELOZ</small><i>✓</i>
+          </button>
+          <button class="choice-card" data-pet="cuy"><span class="pet-avatar cuy-avatar"></span><b>INTI</b><small>CUY AUDAZ</small><i></i></button>
+          <button class="choice-card" data-pet="capybara"><span class="pet-avatar capy-avatar"></span><b>SUMAQ</b><small>CAPIBARA SERENA</small><i></i></button>
+        </div>
+
+        <button class="primary-button" id="startButton"><span>▶</span> EMPEZAR AVENTURA</button>
+        <p class="control-hint">ESPACIO / ↑ SALTAR · ↓ AGACHAR · ENCUENTRA ☀ PARA USAR X / F</p>
+      </div>
+    </section>
+
+    <section class="screen" id="gameScreen">
+      <div class="hud">
+        <div class="hud-block"><small>PUNTOS</small><strong id="scoreValue">00000</strong></div>
+        <div class="hud-center">
+          <span id="zoneName">CALLES DE CUSCO</span>
+          <div class="duel-lives" id="duelLives">♥ ♥ ♥</div>
+          <div class="meter-row"><small>VEL</small><div class="speed-track"><i id="speedFill"></i></div></div>
+          <div class="meter-row power-row"><small id="powerIcon">🔒</small><div class="power-track"><i id="powerFill"></i></div><b id="ammoValue">0/10</b></div>
+        </div>
+        <div class="hud-block right"><small>RÉCORD</small><strong id="bestValue">00000</strong></div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="960" height="540" aria-label="Juego de carrera por Cusco"></canvas>
+        <div class="countdown" id="countdown"></div>
+        <button class="pause-button" id="pauseButton" aria-label="Pausar juego">Ⅱ</button>
+      </div>
+      <div class="mobile-controls">
+        <button id="duckButton"><span>↓</span> AGACHAR</button>
+        <button class="power-control" id="powerButton"><span>🔥</span> FUEGO</button>
+        <button id="jumpButton"><span>↑</span> SALTAR</button>
+      </div>
+    </section>
+
+    <section class="screen" id="endScreen">
+      <div class="result-card">
+        <div class="result-banner"><span>☀</span><small>FIN DEL VIAJE</small><h2>¡ALLINMI!</h2><p>¡Buen recorrido, viajero!</p></div>
+        <div class="result-body">
+          <p class="result-label">TU PUNTUACIÓN</p>
+          <strong class="final-score" id="finalScore">00000</strong>
+          <div class="new-record" id="newRecord">✦ ¡NUEVO RÉCORD! ✦</div>
+          <div class="stats-grid">
+            <div><span>◈</span><strong id="distanceStat">0 m</strong><small>DISTANCIA</small></div>
+            <div><span>☀</span><strong id="itemsStat">0</strong><small>TESOROS</small></div>
+            <div><span>♜</span><strong id="dodgeStat">0</strong><small>SUPERADOS</small></div>
+          </div>
+          <div class="best-row"><span>🏆 MEJOR PUNTUACIÓN</span><strong id="finalBest">00000</strong></div>
+          <button class="primary-button" id="replayButton"><span>↻</span> VOLVER A JUGAR</button>
+          <button class="text-button" id="homeButton">⌂ VOLVER AL INICIO</button>
+        </div>
+      </div>
+    </section>
+    <footer class="site-footer">
+      <span>© 2026 <b>Tecxpla Labs</b></span>
+      <span><a href="https://opensource.org/license/mit" target="_blank" rel="license noopener noreferrer">Código MIT</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="license noopener noreferrer">Arte CC BY 4.0</a></span>
+      <a href="https://github.com/letsgollama/Cusco-Runner" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
