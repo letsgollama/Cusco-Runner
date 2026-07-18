@@ -1,0 +1,5 @@
+# Fuentes cromáticas generadas antes de retirar el fondo.
+assets/*-source.png
+
+# Archivos del sistema.
+.DS_Store
