@@ -83,7 +83,10 @@ button { -webkit-tap-highlight-color: transparent; }
 canvas { display: block; width: 100%; aspect-ratio: 16 / 9; image-rendering: pixelated; }
 .pause-button { position: absolute; top: 16px; right: 16px; width: 42px; height: 42px; border: 3px solid var(--ink); background: #fff9; color: var(--ink); cursor: pointer; box-shadow: 3px 3px var(--ink); }
 .countdown { position: absolute; inset: 0; display: grid; place-items: center; font: 120px "Jersey 10"; color: var(--cream); text-shadow: 7px 7px 0 var(--ink); pointer-events: none; }
-.mobile-controls { display: none; padding: 16px; gap: 14px; background: var(--ink); }.mobile-controls button { flex: 1; padding: 14px; background: var(--paper); border: 3px solid var(--gold); font: 18px "Jersey 10"; color: var(--ink); box-shadow: 3px 3px 0 #000; }.mobile-controls span { color: var(--orange); }.mobile-controls .power-control { color: white; background: var(--orange); border-color: var(--gold); }.mobile-controls .power-control span { color: var(--gold); }.mobile-controls .power-control.locked { filter: grayscale(1); opacity: .55; }
+.mobile-controls { position: absolute; z-index: 5; left: 14px; right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); display: none; grid-template-columns: repeat(3, minmax(0, 112px)); justify-content: space-between; gap: 6px; line-height: normal; pointer-events: none; }
+.mobile-controls button { min-height: 52px; padding: 9px 6px; border: 3px solid var(--ink); background: #fff5d6d9; color: var(--ink); font: 17px "Jersey 10"; letter-spacing: 1px; box-shadow: 4px 4px 0 #291b35aa; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); pointer-events: auto; touch-action: none; user-select: none; }
+.mobile-controls button:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #291b35aa; }
+.mobile-controls span { color: var(--orange); }.mobile-controls .power-control { color: white; background: #e95324e8; border-color: var(--ink); }.mobile-controls .power-control span { color: var(--gold); }.mobile-controls .power-control.locked { filter: grayscale(1); opacity: .55; }
 
 #endScreen { min-height: calc(100vh - 76px); padding: 45px 20px; background-color: #e8a631; background-image: repeating-linear-gradient(45deg, #ffffff0a 0 10px, #00000005 10px 20px); }
 .result-card { width: min(590px, 100%); margin: auto; background: var(--cream); border: 6px solid var(--ink); box-shadow: 13px 13px 0 #9b3a34; }
@@ -101,8 +104,22 @@ canvas { display: block; width: 100%; aspect-ratio: 16 / 9; image-rendering: pix
   .choice-card { min-height: 115px; padding: 8px; }.choice-card b { font-size: 17px; }.choice-card small { display: none; }.choice-card span { font-size: 39px; }
   .setup-panel { padding: 28px 16px 42px; }.primary-button { width: calc(100% - 16px); font-size: 24px; }
   .hud { height: 75px; padding: 0 13px; grid-template-columns: 1fr 1.4fr 1fr; }.hud-block strong { font-size: 27px; }.hud-center { font-size: 10px; }.meter-row { width: 130px; margin-top: 3px; }.speed-track, .power-track { width: 68px; }.power-row b { width: 27px; font-size: 10px; }.canvas-wrap { min-height: 53vh; }.canvas-wrap canvas { height: 53vh; object-fit: cover; }
-  .mobile-controls { display: flex; }.result-body { padding: 24px 18px 29px; }.final-score { font-size: 64px; }.result-card { box-shadow: 8px 8px 0 #9b3a34; }
+  .result-body { padding: 24px 18px 29px; }.final-score { font-size: 64px; }.result-card { box-shadow: 8px 8px 0 #9b3a34; }
   .site-footer { flex-direction: column; gap: 5px; padding: 14px; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .mobile-controls { display: grid; }
+}
+
+@media (hover: none) and (orientation: landscape), (pointer: coarse) and (orientation: landscape) {
+  .brand-bar { height: 50px; border-bottom-width: 4px; }
+  .brand b { font-size: 26px; }.brand em { font-size: 13px; }.brand-sun { font-size: 29px; }
+  #gameScreen { min-height: calc(100vh - 50px); }
+  .hud { height: 62px; padding-top: 2px; padding-bottom: 2px; }
+  .canvas-wrap canvas { width: 100%; height: calc(100vh - 112px); min-height: 240px; aspect-ratio: auto; }
+  .mobile-controls { left: 18px; right: 18px; bottom: max(12px, env(safe-area-inset-bottom)); }
+  .mobile-controls button { min-height: 45px; padding: 6px; font-size: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
